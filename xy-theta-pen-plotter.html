@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XY-Theta Pen Plotter (XYθ) with a Rotating Bed | Kevin Chase Claypool</title>
-<meta name="description" content="See how an XY gantry and rotating bed draw SVG artwork. Explore the CAD model, parts list, wiring, grblHAL firmware and SVG-to-G-code converter on GitHub.">
+<meta name="description" content="Follow the XY-Theta pen plotter build and Converter V2 development. Find the CAD model, wiring, grblHAL firmware and SVG-to-G-code source on GitHub.">
 <link rel="canonical" href="https://kevin-chase-claypool.github.io/xy-theta-pen-plotter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="XY-Theta Pen Plotter (XYθ) with a Rotating Bed | Kevin Chase Claypool">
-<meta property="og:description" content="See how an XY gantry and rotating bed draw SVG artwork. Explore the CAD model, parts list, wiring, grblHAL firmware and SVG-to-G-code converter on GitHub.">
+<meta property="og:description" content="Follow the XY-Theta pen plotter build and Converter V2 development. Find the CAD model, wiring, grblHAL firmware and SVG-to-G-code source on GitHub.">
 <meta property="og:url" content="https://kevin-chase-claypool.github.io/xy-theta-pen-plotter.html">
 <meta property="og:image" content="https://kevin-chase-claypool.github.io/PXL_20260808_221810825.jpg">
 <meta property="og:image:alt" content="The circular drawing bed under the pen gantry during assembly">
@@ -51,10 +51,11 @@ article a { display: block; padding: .35rem 0 }
 <header>
   <div>
     <h1>XY-Theta<br>Pen Plotter</h1>
-    <p>On my XYθ plotter, the pen moves left and right, forward and back. The paper can turn under it, too.</p>
+    <p>I built my XYθ plotter so I could draw curves by rotating the paper under the pen.</p>
     <p>To draw a circle centered on the bed, I can park the pen at the desired radius and rotate the paper one full turn.</p>
+    <p>I’m still working on the machine and Converter V2, the app I use to turn SVGs into G-code. I keep <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/changes/INDEX.md">notes on each update</a> as I go.</p>
     <div class="actions">
-      <a class="primary" href="https://github.com/kevin-chase-claypool/converter">Explore on GitHub</a>
+      <a class="primary" href="https://github.com/kevin-chase-claypool/converter">Project on GitHub</a>
       <a href="https://cad.onshape.com/documents/99710ea61367c098c58fe9bb/w/cc206207292d60b2c5a2188e/e/6c94991e753072e0ca60ebe1?renderMode=0&amp;uiState=6a29979b3974ee121d6b4724">Open CAD model</a>
     </div>
   </div>
@@ -69,24 +70,32 @@ article a { display: block; padding: .35rem 0 }
   <h2>Build resources</h2>
   <div class="grid">
     <article>
+      <h3>Converter V2</h3>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/v2/README.md#build-and-test">Build and test on Windows</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/tree/v2/csharp-desktop/v2/src">C# source code</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/tree/v2/csharp-desktop/samples">Sample artwork and G-code</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/software/README.md">Python version on main</a>
+    </article>
+    <article>
       <h3>Frame and electronics</h3>
-      <p>Identify the parts and trace each connection from the controller to the machine.</p>
-      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/docs/hardware/BOM.md">Parts list</a>
-      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/docs/hardware/WIRING_TABLE.md">Wiring table</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/hardware/MECHANICAL_FRAME.md">Frame</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/hardware/BOM.md">Parts list</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/hardware/WIRING_TABLE.md">Wiring table</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/hardware/POWER_DISTRIBUTION.md">Power distribution</a>
     </article>
     <article>
-      <h3>SVG to G-code</h3>
-      <p>Load a sample SVG and preview the toolpath in the desktop converter before exporting G-code.</p>
-      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/software/README.md">Converter setup and settings</a>
-      <a href="https://github.com/kevin-chase-claypool/converter/tree/main/samples">Sample artwork and G-code</a>
-    </article>
-    <article>
-      <h3>Motion and pen pressure</h3>
-      <p>grblHAL on the RP23CNC drives X, Y and A (bed rotation). A separate controller regulates pen pressure.</p>
-      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/firmware/README.md">Firmware guide</a>
-      <a href="https://github.com/kevin-chase-claypool/converter/blob/main/docs/integration/INTERFACES.md">Axis units and tool commands</a>
+      <h3>Machine control</h3>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/firmware/README.md">Motion and pen pressure</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/integration/INTERFACES.md">Axis units and commands</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/v2/deploy/rpi4/README.md">Raspberry Pi setup</a>
+      <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/integration/CAMERA_DEVICE_API.md">Camera interface</a>
     </article>
   </div>
+</section>
+<section>
+  <h2>Development notes</h2>
+  <p>The <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/project/ENGINEERING_LOG.md">engineering log</a> covers what I tried and how it went. The <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/project/ROADMAP.md">roadmap</a> tracks what still needs work or testing.</p>
+  <a href="https://github.com/kevin-chase-claypool/converter/blob/v2/csharp-desktop/docs/README.md">Full documentation index</a>
 </section>
 </main>
 </body>
